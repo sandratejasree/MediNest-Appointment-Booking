@@ -1,0 +1,17 @@
+[
+  {
+    "id": "APT79904224",
+    "patientName": "ghf",
+    "email": "rishithamusku221@gmail.com",
+    "phone": "1234567890",
+    "doctorId": "D003",
+    "doctorName": "Dr. Priya Sharma",
+    "specialty": "Neurologist",
+    "fee": 900,
+    "date": "2026-12-24",
+    "time": "11:00 AM",
+    "reason": "fever",
+    "status": "Confirmed",
+    "createdAt": "2026-12-13T16:38:24.224Z"
+  }
+]

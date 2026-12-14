@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediNest | Appointment Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✚</span><span>medi<span class="brand-light">nest</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-link active" href="#booking"><span class="nav-icon">▦</span> Book appointment</a>
+      <a class="nav-link" href="#appointments"><span class="nav-icon">▤</span> My appointments</a>
+      <div class="side-card">
+        <div class="side-card-icon">♡</div>
+        <strong>Your health matters</strong>
+        <p>Book a consultation with trusted specialists.</p>
+      </div>
+      <div class="sidebar-bottom"><span class="online-dot"></span> All systems operational</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">MEDINEST • PATIENT SERVICES</div><h1>Care that fits your schedule.</h1></div>
+        <div class="top-actions"><span class="secure-pill">✦ Secure patient portal</span><div class="avatar-small">CP</div></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="hero-tag">✦ PERSONALIZED CARE</span>
+          <h2>A healthier you<br>starts <em>right here.</em></h2>
+          <p>Connect with a specialist and reserve a time that works for you.</p>
+          <a href="#booking" class="hero-link">Book a consultation <span>↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="medical-cross">✚</div><div class="hero-stat"><span class="stat-icon">✓</span><div><b>Easy booking</b><small>Quick & convenient</small></div></div>
+          <div class="hero-steth">♡</div>
+        </div>
+      </section>
+
+      <section class="section" id="booking">
+        <div class="section-heading"><div><div class="eyebrow">GET STARTED</div><h2>Book your appointment</h2><p>Complete the details below to schedule your visit.</p></div><span class="step-indicator"><span>01</span> / 03</span></div>
+        <div class="content-grid">
+          <div class="form-card">
+            <div class="card-heading"><span class="heading-icon">♙</span><div><h3>Patient information</h3><p>Tell us a little about yourself.</p></div></div>
+            <form id="bookingForm">
+              <div class="field-grid">
+                <label class="field full">Full name <span>*</span><input name="patientName" id="patientName" placeholder="Enter patient name" required></label>
+                <label class="field">Email address <span>*</span><input type="email" name="email" id="email" placeholder="you@example.com" required></label>
+                <label class="field">Phone number <span>*</span><input name="phone" id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required></label>
+              </div>
+              <div class="form-divider"></div>
+              <div class="card-heading compact"><span class="heading-icon doctor-icon">✚</span><div><h3>Choose your specialist</h3><p>Select a doctor for your consultation.</p></div></div>
+              <div id="doctorList" class="doctor-list"><div class="loading">Loading specialists…</div></div>
+              <input type="hidden" name="doctorId" id="doctorId" required>
+              <div class="form-divider"></div>
+              <div class="card-heading compact"><span class="heading-icon calendar-icon">▦</span><div><h3>Schedule your visit</h3><p>Pick a convenient date and available time.</p></div></div>
+              <div class="field-grid">
+                <label class="field">Appointment date <span>*</span><input type="date" id="date" name="date" required></label>
+                <label class="field">Preferred time <span>*</span><select id="time" name="time" required><option value="">Select a time slot</option><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option><option>05:00 PM</option></select></label>
+                <label class="field full">Reason for visit <small>(Optional)</small><textarea id="reason" name="reason" rows="3" placeholder="Briefly describe your symptoms or reason for consultation"></textarea></label>
+              </div>
+              <div id="formMessage" class="form-message" role="status"></div>
+              <button class="primary-button" type="submit">Confirm appointment <span>→</span></button>
+              <p class="form-note">By booking, you agree to arrive 10 minutes before your scheduled time.</p>
+            </form>
+          </div>
+          <aside class="summary-column">
+            <div class="summary-card">
+              <div class="summary-top"><span class="summary-icon">♡</span><span class="summary-label">YOUR VISIT</span></div>
+              <h3>Appointment<br>summary</h3>
+              <p class="summary-intro">Your selected details will appear here.</p>
+              <div class="summary-line"><span>Specialist</span><b id="summaryDoctor">Not selected</b></div>
+              <div class="summary-line"><span>Date</span><b id="summaryDate">Not selected</b></div>
+              <div class="summary-line"><span>Time</span><b id="summaryTime">Not selected</b></div>
+              <div class="summary-total"><span>Consultation fee</span><strong id="summaryFee">₹ —</strong></div>
+            </div>
+            <div class="help-card"><span class="help-icon">i</span><div><b>Need assistance?</b><p>Make sure your contact details are correct so we can send your booking confirmation.</p></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section appointments-section" id="appointments">
+        <div class="section-heading"><div><div class="eyebrow">YOUR SCHEDULE</div><h2>Appointment records</h2><p>Review and manage your recent bookings.</p></div><button class="refresh-button" id="refreshBtn">↻ Refresh</button></div>
+        <div class="table-card">
+          <div class="table-head"><div><b>Recent appointments</b><span id="appointmentCount">0 bookings</span></div><span class="live-label"><i></i> LIVE DATA</span></div>
+          <div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>DOCTOR</th><th>DATE & TIME</th><th>FEE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="appointmentRows"><tr><td colspan="6" class="empty-state">No appointments yet. Your bookings will appear here.</td></tr></tbody></table></div>
+        </div>
+      </section>
+      <footer>© 2026 MediNest Appointment Desk <span>Built for simple, accessible care.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

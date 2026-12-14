@@ -1,0 +1,9 @@
+{
+  "name": "doctor-appointment-booking",
+  "version": "1.0.0",
+  "description": "Doctor Appointment Booking REST API using Node.js built-in modules",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
